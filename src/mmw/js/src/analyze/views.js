@@ -68,7 +68,7 @@ var ResultsView = Marionette.LayoutView.extend({
     },
 
     events: {
-        'shown.bs.tab a[href="#analyze-tab-contents"]': 'onAnalyzeTabShown',
+        'hidden.bs.tab a[href="#monitor-tab-contents"]': 'onMonitorTabHidden',
         'shown.bs.tab a[href="#monitor-tab-contents"]': 'onMonitorTabShown',
         'click @ui.changeArea': 'changeArea',
         'click @ui.modelPackageLinks': 'selectModelPackage',
@@ -155,7 +155,7 @@ var ResultsView = Marionette.LayoutView.extend({
         });
     },
 
-    onAnalyzeTabShown: function() {
+    onMonitorTabHidden: function() {
         // Hide Monitor items from the map
         this.monitorRegion.currentView.setVisibility(false);
         // Always show AoI region
